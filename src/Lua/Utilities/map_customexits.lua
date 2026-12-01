@@ -16,8 +16,8 @@ end
 -- [[ Commands ]] --
 
 COM_AddCommand("custommapexit", function(p, map, nextmap)
-    map = tonumber(map)
-    nextmap = tonumber(nextmap)
+    map = tonumber(map) or MAP_SLOTS[map and string.upper(map)]
+    nextmap = tonumber(nextmap) or MAP_SLOTS[nextmap and string.upper(nextmap)]
 
     if map == nil then -- Find the map
         CONS_Printf(p, "\nChanges the <map>'s next level. Once completion, the map changes to the <nextmap>'s.\n")
@@ -47,7 +47,7 @@ COM_AddCommand("custommapexit", function(p, map, nextmap)
 end, COM_ADMIN)
 
 COM_AddCommand("custommapexit_remove", function(p, map) -- Seems weird when trying to remove a custom exit from the list so betet
-    map = tonumber(map)
+    map = tonumber(map) or MAP_SLOTS[map and string.upper(map)]
 
     if map == nil then -- Find the map in the list
         CONS_Printf(p, "\nRemoves the <map>'s custom exit setted up with custommapexit command.\n")

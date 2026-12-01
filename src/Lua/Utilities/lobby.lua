@@ -42,7 +42,7 @@ end
 -- [[ Lobby Map Commands ]] --
 
 COM_AddCommand("lobbymap", function(p, map)
-    map = tonumber(map)
+    map = tonumber(map) or MAP_SLOTS[map and string.upper(map)]
 
     if map == nil then
         CONS_Printf(p, "\nSets the specific <map> as a lobby map. These maps can be played for a specific time before going to the next level. (Unless all players completes the map before the time runs out)\n")
@@ -63,7 +63,7 @@ COM_AddCommand("lobbymap", function(p, map)
 end, COM_ADMIN)
 
 COM_AddCommand("lobbymap_remove", function(p, map)
-    map = tonumber(map)
+    map = tonumber(map) or MAP_SLOTS[map and string.upper(map)]
 
     if map == nil then -- Find the map in the list
         CONS_Printf(p, "\nRemoves the lobby <map> assigned to no longer be a lobby map, setted up with lobbymap command.\n")
