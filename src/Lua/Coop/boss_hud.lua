@@ -126,15 +126,11 @@ local function Establish_Bosses()
 
         -- We should use MapThingSpawn for this...
         addHook("MapThingSpawn", function(mo)
-            if mapheaderinfo[gamemap].bonustype != 1 then return end -- Should be in a Boss Stage
-
             bosses_list[#bosses_list + 1] = mo  -- Add it to show in the HUD!
         end, i)
 
         -- Remove it from the list on death.
         addHook("MobjDeath", function(mo)
-            if mapheaderinfo[gamemap].bonustype != 1 then return end -- Should be in a Boss Stage
-
             for index in pairs(bosses_list) do
                 if bosses_list[index] != mo then continue end
                 bosses_list[index] = nil
