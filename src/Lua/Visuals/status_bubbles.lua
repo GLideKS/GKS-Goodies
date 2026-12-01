@@ -1,7 +1,7 @@
 local bubbles = CV_RegisterVar({
 	name = "bubble_status",
 	defaultvalue = 1,
-	PossibleValue = CV_TrueFalse,
+	PossibleValue = CV_OnOff,
 })
 
 --All these stuff to sync chatactive and menu active per player.
@@ -27,7 +27,7 @@ local old_chatactive = false
 local luasig = "iAmLua"..P_RandomFixed()
 addHook("NetVars", function(n) luasig = n($); end)
 
-local bubble_scale = FU * 3 / 2
+local bubble_scale = FU * 6 / 5
 
 COM_AddCommand("_menucheck", function(p, signature, status)
     if signature ~= luasig then return end
@@ -116,9 +116,15 @@ end
 
 --Spawn the bubble if the player is doing one of these actions
 addHook("PlayerThink", function(p)
-    if not bubbles.value then return end
-    if not StatusCheck(p) then return end
     local mo = p.mo
+
+    if not StatusCheck(p) then
+        p.chatactive = false
+        p.menuactive = false
+        return
+    end
+
+    if not bubbles.value then return end
     if not (mo and mo.valid) then return end
 
     if not (mo.bubble and mo.bubble.valid) then

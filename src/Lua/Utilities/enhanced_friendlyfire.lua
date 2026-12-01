@@ -5,28 +5,28 @@ local addHook = addHook
 local ffenh_toggle = CV_RegisterVar({
 	name = "friendlyfire_enhanced",
 	defaultvalue = 1,
-	PossibleValue = CV_TrueFalse,
+	PossibleValue = CV_OnOff,
 	flags = CV_NETVAR,
 })
 
 local collide = CV_RegisterVar({
 	name = "ff_collision",
 	defaultvalue = 1,
-	PossibleValue = CV_TrueFalse,
+	PossibleValue = CV_OnOff,
 	flags = CV_NETVAR,
 })
 
 local momentum = CV_RegisterVar({
 	name = "ff_momentum",
 	defaultvalue = 0,
-	PossibleValue = CV_TrueFalse,
+	PossibleValue = CV_OnOff,
 	flags = CV_NETVAR,
 })
 
 local onlyabilities = CV_RegisterVar({
 	name = "ff_onlyabilities",
 	defaultvalue = 1,
-	PossibleValue = CV_TrueFalse,
+	PossibleValue = CV_OnOff,
 	flags = CV_NETVAR,
 })
 
@@ -112,9 +112,9 @@ end
 
 local function PVP(toucher, mo)
     if not ffenh_toggle.value then return end
-	local p1, p2 = toucher.player, mo.player
 	if not (toucher and toucher.valid) then return end
     if not (mo and mo.valid) then return end
+    local p1, p2 = toucher.player, mo.player
 	if not L_ZCollide(toucher, mo) then return end
     if not GD_CanHurtPlayer(p1, p2) then return end
     if not P_PlayerCanDamage(p1, mo) then return end
