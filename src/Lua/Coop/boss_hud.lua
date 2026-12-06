@@ -187,7 +187,7 @@ rawset(_G, "GD_DrawBossBar", function(v, mo, yoffset, name, tcolor)
     v.drawFill(fill_x + 1, fill_y + 1, fill_width - 2, fill_h - 2, color|flags)
 end)
 
-addHook("HUD", function(v)
+local function BossBar(v)
     if LugentMenu:IsActive() then return end
     if not G_CoopGametype() then return end -- Of course Co-op only.
     if not bosshud.value then return end
@@ -204,7 +204,10 @@ addHook("HUD", function(v)
         if not mo.health then continue end
         GD_DrawBossBar(v, mo, gap, boss_name, boss_namecolor)
     end
-end)
+end
+
+local hudadd = hud.add
+hudadd(BossBar, "game")
 
 -- Vanilla
 established_bosses[MT_EGGMOBILE].name = "Egg Mobile"

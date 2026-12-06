@@ -104,7 +104,7 @@ local DoFirework = function(mo)
 	end
 end
 
-addHook("PlayerThink", function(p)
+local function CaptureFireworkFunc(p)
 	if not flagfirework.value then return end
 	if not (gametyperules & GTR_TEAMFLAGS) then return end
 	if CBW_Battle then return end --BattleMod already has this
@@ -138,4 +138,6 @@ addHook("PlayerThink", function(p)
 		old.bluescore = bluescore
 		if not p.gotflag then pmo.isholdingflag = false end
 	end
-end)
+end
+
+addHook("PlayerThink", CaptureFireworkFunc)

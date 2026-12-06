@@ -32,7 +32,7 @@ local function GetVoice(skin, vctype)
     return type(vc_type) == "table" and vc_type[P_RandomRange(1, #vc_type)] or vc_type
 end
 
-addHook("PlayerThink", function(p)
+local function VoicesFunc(p)
     if not (gametyperules & GTR_RACE) then return end
     local mo = p.mo
     if not (mo and mo.valid and mo.health) then return end
@@ -76,4 +76,6 @@ addHook("PlayerThink", function(p)
             mo.racehurry = true
         end
     end
-end)
+end
+
+addHook("PlayerThink", VoicesFunc)

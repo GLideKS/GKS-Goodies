@@ -75,7 +75,7 @@ local function flaghold_behavior(mo)
 end
 
 --Spawn the flag if the player got the flag
-addHook("PlayerThink", function(p)
+local function FlagHoldSpawn(p)
     if not flaghold.value then return end
     local pmo = p.mo
 
@@ -86,6 +86,7 @@ addHook("PlayerThink", function(p)
 	if (pmo.flagmobj and pmo.flagmobj.valid) then return end
 
     P_SpawnVisualFlag(p)
-end)
+end
 
+addHook("PlayerThink", FlagHoldSpawn)
 addHook("MobjThinker", flaghold_behavior, MT_GKS_FLAGHOLD)

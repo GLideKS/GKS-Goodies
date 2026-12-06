@@ -46,7 +46,7 @@ local function getRemainingTics()
 end
 
 --Main Overtime and lowtime trigger
-addHook("ThinkFrame", function()
+local function Main()
 	if not timelimitmus.value then return end
 	if gamestate != GS_LEVEL then return end
 	if not (gametyperules & GTR_TIMELIMIT) then return end
@@ -88,7 +88,9 @@ addHook("ThinkFrame", function()
 		end
 		gd.overtime = true
 	end
-end)
+end
+
+addHook("ThinkFrame", Main)
 
 --reset the music checks
 local resetmus = function()

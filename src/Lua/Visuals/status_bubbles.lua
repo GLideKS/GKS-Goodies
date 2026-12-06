@@ -115,7 +115,7 @@ local function bubblefollow(mo)
 end
 
 --Spawn the bubble if the player is doing one of these actions
-addHook("PlayerThink", function(p)
+local function SpawnBubble(p)
     local mo = p.mo
 
     if not StatusCheck(p) then
@@ -132,6 +132,7 @@ addHook("PlayerThink", function(p)
         mo.bubble.target = mo
         mo.bubble.spritexscale, mo.bubble.spriteyscale = bubble_scale, bubble_scale
     end
-end)
+end
 
+addHook("PlayerThink", SpawnBubble)
 addHook("MobjThinker", bubblefollow, MT_GD_BUBBLE)
