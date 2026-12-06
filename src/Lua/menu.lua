@@ -43,6 +43,7 @@ local GDMenu = {
             {text = "Token Alternative", cvar = CV_FindVar("token_alt")},
             {text = "Team Color Variants", cvar = CV_FindVar("teamcolorvariants")},
             {text = "CTF Flag Hold visual", cvar = CV_FindVar("ctf_flaghold")},
+            {text = "CTF Capture Fireworks", cvar = CV_FindVar("ctf_flagfireworks")},
             {text = "\x88".."Friendly Fire tweaks...", press_action = function() MENU:GoToPage(3) end},
             {text = "\x88".."Race/Competition tweaks...", press_action = function() MENU:GoToPage(4) end},
         },
@@ -81,7 +82,7 @@ local GDMenu = {
         start_item = 1,
         intermission = true,
         previous_page = 1,
-        previous_item = 19,
+        previous_item = 20,
         no_background = false,
         scroll = false,
         entries = {
@@ -111,7 +112,7 @@ local GDMenu = {
         start_item = 1,
         intermission = true,
         previous_page = 1,
-        previous_item = 20,
+        previous_item = 21,
         no_background = false,
         scroll = false,
         entries = {
