@@ -42,6 +42,7 @@ local GDMenu = {
             {text = "Allow Ring Sharing", cvar = CV_FindVar("ring_sharing")},
             {text = "Allow Nametags", cvar = CV_FindVar("allownametags")},
             {text = "Allow Windlines", cvar = CV_FindVar("globalwindlines")},
+            {text = "Allow Always Char Color", cvar = CV_FindVar("allowcharcolor")},
             {text = "Token Alternative", cvar = CV_FindVar("token_alt")},
             {text = "Team Color Variants", cvar = CV_FindVar("teamcolorvariants")},
             {text = "CTF Flag Hold visual", cvar = CV_FindVar("ctf_flaghold")},
