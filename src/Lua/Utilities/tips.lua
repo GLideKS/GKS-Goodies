@@ -107,8 +107,10 @@ COM_AddCommand("tips_clear", function(p)
 	end
 end, COM_ADMIN)
 
-addHook("ThinkFrame", function()
+local function TipsHandler()
 	if not netgame then return end
+	if not #GKSGoodies.tips.messages then return end
+	local randomtip = P_RandomRange(1, #GKSGoodies.tips.messages)
 
 	-- Only send tips if there's even active players around.
 	local active_players = 0
@@ -119,16 +121,19 @@ addHook("ThinkFrame", function()
 	end
 
 	if not active_players then return end
+	if not (consoleplayer and consoleplayer.valid) then return end -- Dedicated Serv. Fix
+	local time = consoleplayer.jointime
 
-	if not ((leveltime > 1) and ((leveltime % ((TICRATE * 60) * tiptime.value)) == 0)) then return end
-	if not #GKSGoodies.tips.messages then return end
+	if ((time % ((TICRATE * 60) * tiptime.value)) == 0) then
+		local prefix = GKSGoodies.serverprefix.text
+		local prefix_color = GKSGoodies.serverprefix.color
+		local colors = GKSGoodies.prefixcolors
 
-	local prefix = GKSGoodies.serverprefix.text
-	local prefix_color = GKSGoodies.serverprefix.color
-	local colors = GKSGoodies.prefixcolors
+		local tip_message = GKSGoodies.tips.messages[randomtip]
+		local tip_sound = GKSGoodies.tips.sound
+		chatprint(colors[prefix_color].."<"..prefix.."> "..colors["yellow"]..tip_message)
+		S_StartSound(nil, tip_sound)
+	end
+end
 
-	local tip_message = GKSGoodies.tips.messages[P_RandomRange(1, #GKSGoodies.tips.messages)]
-	local tip_sound = GKSGoodies.tips.sound
-	chatprint(colors[prefix_color].."<"..prefix.."> "..colors["yellow"]..tip_message)
-	S_StartSound(nil, tip_sound)
-end)
+addHook("ThinkFrame", TipsHandler)
