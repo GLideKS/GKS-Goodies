@@ -34,9 +34,19 @@ GKSGoodies.TeamColors = {
 
 local t = GKSGoodies.TeamColors
 
-addHook("PlayerSpawn", function(p)
+local function TeamVariants(p)
 	if not (gametyperules & GTR_TEAMS) then return end
+	if not p.ctfteam then return end -- There's a very small chance that this could be 0 or nil so...
 
-	if p.ctfteam == 1 then p.mo.color = t.red[P_RandomRange(1, #t.red)] --Red team
-	elseif p.ctfteam == 2 then p.mo.color = t.blue[P_RandomRange(1, #t.blue)] end --Blue team
-end)
+	local mo = p.mo
+	if not (mo and mo.valid) then return end -- Pretty sure will throw a warning about valid checks since it's a PlayerSpawn so.
+
+	-- Set up the colors!
+	if p.ctfteam == 1 then -- Red team
+		mo.color = t.red[P_RandomRange(1, #t.red)]
+	elseif p.ctfteam == 2 then --Blue team
+		mo.color = t.blue[P_RandomRange(1, #t.blue)]
+	end
+end
+
+addHook("PlayerSpawn", TeamVariants)
