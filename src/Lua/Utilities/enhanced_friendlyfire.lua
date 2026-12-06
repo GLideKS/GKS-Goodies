@@ -18,7 +18,7 @@ local collide = CV_RegisterVar({
 
 local momentum = CV_RegisterVar({
 	name = "ff_momentum",
-	defaultvalue = 0,
+	defaultvalue = 1,
 	PossibleValue = CV_OnOff,
 	flags = CV_NETVAR,
 })
