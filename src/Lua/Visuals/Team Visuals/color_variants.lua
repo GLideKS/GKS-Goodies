@@ -1,3 +1,10 @@
+local teamvariants = CV_RegisterVar({ -- Server's choice to allow this feature or not.
+	name = "teamcolorvariants",
+	defaultvalue = 1,
+	PossibleValue = CV_OnOff,
+    flags = CV_NETVAR,
+})
+
 -- [[ Colors ]] --
 
 local addHook = addHook
@@ -35,6 +42,7 @@ GKSGoodies.TeamColors = {
 local t = GKSGoodies.TeamColors
 
 local function TeamVariants(p)
+	if not teamvariants.value then return end
 	if not (gametyperules & GTR_TEAMS) then return end
 	if not p.ctfteam then return end -- There's a very small chance that this could be 0 or nil so...
 
