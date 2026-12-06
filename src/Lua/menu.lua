@@ -31,6 +31,7 @@ local GDMenu = {
             {text = "Use always original skin color", press_action = function() COM_Execute("alwayscharcolor") end},
             {text = "Bubble Status", cvar = CV_FindVar("bubble_status")},
             {text = "Race voices", cvar = CV_FindVar("race_voices")},
+            {text = "Server tips", cvar = CV_FindVar("tips_enabled")},
 
             {space = true},
 
