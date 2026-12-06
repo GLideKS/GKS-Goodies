@@ -24,17 +24,19 @@ local GDMenu = {
         scroll = true,
         entries = {
             {header = true, text = "User Options"},
+            {text = "\x88".."Nametags...", press_action = function() MENU:GoToPage(2) end},
+            {text = "\x88".."Boss Health Bar...", press_action = function() MENU:GoToPage(5) end},
             {text = "Toggle Super Sparkles", press_action = function() COM_Execute("toggle_supersparkles") end},
             {text = "Toggle Windlines", press_action = function() COM_Execute("toggle_windlines") end},
             {text = "Use always original skin color", press_action = function() COM_Execute("alwayscharcolor") end},
             {text = "Bubble Status", cvar = CV_FindVar("bubble_status")},
             {text = "Race voices", cvar = CV_FindVar("race_voices")},
-            {text = "\x88".."Nametags...", press_action = function() MENU:GoToPage(2) end},
-            {text = "\x88".."Boss Health Bar...", press_action = function() MENU:GoToPage(5) end},
 
             {space = true},
 
             {header = true, text = "Server Options"},
+            {text = "\x88".."Friendly Fire tweaks...", press_action = function() MENU:GoToPage(3) end},
+            {text = "\x88".."Race/Competition tweaks...", press_action = function() MENU:GoToPage(4) end},
             {text = "Goal Ring", cvar = CV_FindVar("goalring")},
             {text = "Per-player Goal Ring", cvar = CV_FindVar("goalring_clientsided")},
             {text = "Allow Ring Sharing", cvar = CV_FindVar("ring_sharing")},
@@ -43,9 +45,7 @@ local GDMenu = {
             {text = "Token Alternative", cvar = CV_FindVar("token_alt")},
             {text = "Team Color Variants", cvar = CV_FindVar("teamcolorvariants")},
             {text = "CTF Flag Hold visual", cvar = CV_FindVar("ctf_flaghold")},
-            {text = "CTF Capture Fireworks", cvar = CV_FindVar("ctf_flagfireworks")},
-            {text = "\x88".."Friendly Fire tweaks...", press_action = function() MENU:GoToPage(3) end},
-            {text = "\x88".."Race/Competition tweaks...", press_action = function() MENU:GoToPage(4) end},
+            {text = "CTF Capture Fireworks", cvar = CV_FindVar("ctf_flagfireworks")}
         },
         on_open = function(page)
             if not (isserver or IsPlayerAdmin(consoleplayer)) then
@@ -64,7 +64,7 @@ local GDMenu = {
         start_item = 1,
         previous_page = 1,
         intermission = true,
-        previous_item = 7,
+        previous_item = 2,
         no_background = false,
         scroll = false,
         entries = {
@@ -82,7 +82,7 @@ local GDMenu = {
         start_item = 1,
         intermission = true,
         previous_page = 1,
-        previous_item = 20,
+        previous_item = 11,
         no_background = false,
         scroll = false,
         entries = {
@@ -112,7 +112,7 @@ local GDMenu = {
         start_item = 1,
         intermission = true,
         previous_page = 1,
-        previous_item = 21,
+        previous_item = 12,
         no_background = false,
         scroll = false,
         entries = {
@@ -125,7 +125,7 @@ local GDMenu = {
         y_pos = 90,
         start_item = 1,
         previous_page = 1,
-        previous_item = 8,
+        previous_item = 3,
         intermission = true,
         no_background = false,
         scroll = false,
