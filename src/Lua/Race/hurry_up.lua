@@ -29,16 +29,3 @@ end)
 addHook("MapLoad", function()
 	race_finished = false
 end)
-
--- [[ HUD ]] --
-
-local drawString
-addHook("HUD", function(v)
-	if not (gametyperules & GTR_RACE) then return end
-	if not (gamestate & GS_LEVEL) then return end
-	if not race_finished then return end
-
-	if drawString == nil then drawString = v.drawString end
-
-	drawString(160, 170, "HURRY UP!", nil, "center") --TO-DO: Replace for a better looking hurry up graphic
-end,"game")

@@ -1,5 +1,12 @@
 local pos_offset = 25 * FU -- How much will be far from the player.
 
+local flaghold = CV_RegisterVar({ -- Server's choice to allow this feature or not.
+	name = "ctf_flaghold",
+	defaultvalue = 1,
+	PossibleValue = CV_OnOff,
+    flags = CV_NETVAR,
+})
+
 SafeFreeslot("MT_GKS_FLAGHOLD")
 
 --Localize for optimization
@@ -49,7 +56,8 @@ local function flaghold_behavior(mo)
     local t = mo.target
     local p = t.player
 
-    if not (t and p and p.gotflag) then
+    if not (t and p and p.gotflag)
+    or not flaghold.value then
         P_RemoveMobj(mo)
 		t.flagmobj = nil
         return
@@ -68,9 +76,11 @@ end
 
 --Spawn the flag if the player got the flag
 addHook("PlayerThink", function(p)
+    if not flaghold.value then return end
+    local pmo = p.mo
+
     if p.spectator then return end
     if not p.gotflag then return end
-    local pmo = p.mo
 	if not (gametyperules & GTR_TEAMFLAGS) then return end
     if not (pmo and pmo.valid) then return end
 	if (pmo.flagmobj and pmo.flagmobj.valid) then return end

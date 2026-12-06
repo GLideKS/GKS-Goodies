@@ -13,7 +13,7 @@ end
 -- [[ Commands ]] --
 
 COM_AddCommand("mapclearemeralds", function(p, map)
-    map = tonumber(map)
+    map = tonumber(map) or MAP_SLOTS[map and string.upper(map)]
 
     if map == nil then
         CONS_Printf(p, "\nClears the Chaos Emeralds on the specific <map> given when it loads.\n")
@@ -33,7 +33,7 @@ COM_AddCommand("mapclearemeralds", function(p, map)
 end, COM_ADMIN)
 
 COM_AddCommand("mapclearemeralds_remove", function(p, map)
-    map = tonumber(map)
+    map = tonumber(map) or MAP_SLOTS[map and string.upper(map)]
 
     if map == nil then -- Find the map in the list
         CONS_Printf(p, "\nRemoves the <map> assigned to clear the Chaos Emeralds, setted up with mapclearemeralds command.\n")

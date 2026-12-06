@@ -1,6 +1,13 @@
 -- Firework to the player who captured the flag
 -- Borrowed from BattleMod, all credits to it.
 
+local flagfirework = CV_RegisterVar({ -- Server's choice to allow this feature or not.
+	name = "ctf_flagfireworks",
+	defaultvalue = 1,
+	PossibleValue = CV_OnOff,
+    flags = CV_NETVAR,
+})
+
 SafeFreeslot("MT_EFIREWORK","S_EFIREWORK0","S_EFIREWORK1","S_EFIREWORK2","S_EFIREWORK3")
 local MT_EFIREWORK = MT_EFIREWORK
 local S_EFIREWORK0 = S_EFIREWORK0
@@ -98,6 +105,7 @@ local DoFirework = function(mo)
 end
 
 addHook("PlayerThink", function(p)
+	if not flagfirework.value then return end
 	if not (gametyperules & GTR_TEAMFLAGS) then return end
 	if CBW_Battle then return end --BattleMod already has this
 
