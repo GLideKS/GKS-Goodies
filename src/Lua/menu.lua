@@ -31,6 +31,7 @@ local GDMenu = {
             {text = "Use always original skin color", press_action = function() COM_Execute("alwayscharcolor") end},
             {text = "Bubble Status", cvar = CV_FindVar("bubble_status")},
             {text = "Race voices", cvar = CV_FindVar("race_voices")},
+            {text = "Server tips", cvar = CV_FindVar("tips_enabled")},
 
             {space = true},
 
@@ -164,7 +165,7 @@ local function IsIntermissionHUDEnabled()
     return false
 end
 
-addHook("IntermissionThinker", function()
+local function HandleIntermission()
     if MENU:IsActive() then
         if not IsIntermissionHUDEnabled() then return end
         hud.disable("intermissiontally")
@@ -177,7 +178,9 @@ addHook("IntermissionThinker", function()
         hud.enable("intermissiontitletext")
         hud.enable("intermissionemeralds")
     end
-end)
+end
+
+addHook("IntermissionThinker", HandleIntermission)
 
 COM_AddCommand("gd_menu", function(player)
     MENU:OpenMenu(GDMenu, 1)

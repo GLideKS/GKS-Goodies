@@ -16,7 +16,7 @@ local PF_THOKKED = PF_THOKKED
 local pw_tailsfly = pw_tailsfly
 local tired_incoming = TICRATE * 3 / 2
 
-addHook("PlayerThink", function(p)
+local function AbilityPlus(p)
     if not (p.pflags & PF_THOKKED) then return end
     local mo = p.mo
     local charability = p.charability
@@ -33,4 +33,6 @@ addHook("PlayerThink", function(p)
             watr.flags = $ & ~MF_NOGRAVITY
         end
     end
-end)
+end
+
+addHook("PlayerThink", AbilityPlus)

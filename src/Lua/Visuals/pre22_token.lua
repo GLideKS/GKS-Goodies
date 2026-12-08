@@ -56,7 +56,7 @@ local rgbToHsl = color.rgbToHsl
 local hslToRgb = color.hslToRgb
 local rgbToPalette = color.rgbToPalette
 
-addHook("ThinkFrame", function()
+local function ColorShift()
     local realhue = (leveltime*anim_speed % 256)
 
     for i,v in ipairs(original_ramp) do
@@ -73,7 +73,9 @@ addHook("ThinkFrame", function()
 
         chroma.ramp[i-1] = index
     end
-end)
+end
+
+addHook("ThinkFrame", ColorShift)
 
 -- [[ Token Alt (Pre 2.2 inspired token) ]] --
 

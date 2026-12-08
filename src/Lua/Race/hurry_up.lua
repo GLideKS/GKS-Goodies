@@ -9,7 +9,7 @@ end)
 
 -- [[ Main Hurry Up trigger ]] --
 
-addHook("ThinkFrame", function()
+local function HurryUpMusic()
 	if not (gametyperules & GTR_RACE) then return end
 	if not (gamestate & GS_LEVEL) then return end
 	if race_finished then return end
@@ -24,8 +24,9 @@ addHook("ThinkFrame", function()
 			race_finished = true
 		end
 	end
-end)
+end
 
+addHook("ThinkFrame", HurryUpMusic)
 addHook("MapLoad", function()
 	race_finished = false
 end)
