@@ -12,6 +12,7 @@ local allowcharcolor = CV_RegisterVar({
 
 local function SetSkinPrefColor(p)
     if not allowcharcolor.value then return end -- The server disabled this, don't run it.
+    if gamestate != GS_LEVEL then return end
 
     local pmo = p.mo
     local skin = skins[p.skin].name
